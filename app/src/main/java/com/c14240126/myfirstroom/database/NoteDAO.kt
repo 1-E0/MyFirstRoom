@@ -19,4 +19,7 @@ interface NoteDAO {
 
     @Query(value = "SELECT * FROM note ORDER BY id asc")
     fun selectAll() : MutableList<Note>
+
+    @Query(value = "SELECT * FROM note WHERE id=:isi_id")
+    suspend fun getNode(isi_id: Int): Note
 }
